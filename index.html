@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SR Reading Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday: a calm practice tool a teacher or parent runs beside one child; plain like a real test screen, warm in its feedback
+   IDEA a bubble answer sheet on a staircase: answers are pencil-filled bubbles, and every answer nudges the level estimate up or down
+   PICTURE setup: the staircase of levels with the start step marked; test: the question card; results: the student's path up and down the steps
+   COLOUR white paper, graphite ink, pencil-yellow accent; green for right, red for wrong
+   TYPE Andika (made for young readers) for everything the student reads; Pretendard / Inter for labels, numbers and Korean
+   LAYOUT setup: controls beside the staircase, staircase first on phones; test: one centred column, sticky answer bar; results: finding, figures, path, vocabulary, skills, review */
+:root{color-scheme:light;--bg:#fff;--ink:#1d2025;--soft:#5b5e5a;--line:#e2dfd8;--paper:#f8f7f3;--step:#e7e4dd;--stepTop:#f4f2ec;--stepSh:#d5d1c8;--acc:#f2b705;--ok:#17773a;--okBg:#eaf6ee;--no:#c0392b;--noBg:#fcece9;--mark:#fbe39b;--read:"Andika","Segoe UI",system-ui,sans-serif;--ui:Pretendard,"Inter",system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--kr:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141518;--ink:#ecebe6;--soft:#a9aaa4;--line:#313338;--paper:#1b1d21;--step:#2c2f34;--stepTop:#3b3f46;--stepSh:#212327;--acc:#f5c22b;--ok:#5ccf86;--okBg:#14301f;--no:#ff7b6b;--noBg:#3b1c18;--mark:#5e4b12}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141518;--ink:#ecebe6;--soft:#a9aaa4;--line:#313338;--paper:#1b1d21;--step:#2c2f34;--stepTop:#3b3f46;--stepSh:#212327;--acc:#f5c22b;--ok:#5ccf86;--okBg:#14301f;--no:#ff7b6b;--noBg:#3b1c18;--mark:#5e4b12}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip;-webkit-text-size-adjust:100%}
+[lang=ko]{word-break:keep-all}
+h1{font:800 clamp(32px,5vw,46px)/1.05 var(--ui);letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:700 21px/1.25 var(--ui);letter-spacing:-.01em;margin:0 0 12px}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.top{padding-top:clamp(24px,4vw,44px)}.tophead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px}
+.lede{color:var(--soft);font-size:17px;max-width:64ch;margin:10px 0 0}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}.err{color:var(--no)}
+.fine{color:var(--soft);font-size:13px;margin-top:28px;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:700 17px var(--ui);cursor:pointer;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--ink)}.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.langseg,.vseg{display:inline-flex;flex:none;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.langseg button,.vseg button{min-height:42px;padding:0 13px;border:0;background:var(--bg);color:var(--ink);font:600 14px var(--ui);cursor:pointer}
+.langseg button+button,.vseg button+button{border-left:1.5px solid var(--line)}
+.langseg button[aria-pressed=true],.vseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.langseg button:focus-visible,.vseg button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px var(--ui);fill:var(--soft);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="setup">
+<style>
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,36px);margin-top:24px;align-items:stretch}
+.panel{display:grid;gap:18px;align-content:start;padding:clamp(16px,2.4vw,24px);border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.fl{display:block;font-weight:700;font-size:15px;margin:0 0 8px;padding:0}
+.fl small{font-weight:500;color:var(--soft);font-size:14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.txt{width:100%;font:16px var(--ui);padding:11px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.txt:focus-visible{outline:3px solid var(--acc);outline-offset:1px;border-color:var(--ink)}
+.seg{position:relative;display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.seg label{display:grid;place-items:center;min-height:44px;min-width:52px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+.seg input:checked+label{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
+.hist{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.linkbtn{background:none;border:0;padding:0 2px;min-height:36px;color:var(--ink);font:600 14px var(--ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:focus-visible{outline:3px solid var(--acc)}
+.go{width:100%}
+.sfig{margin:0;display:flex;flex-direction:column}
+.sfig .fig{flex:1;min-height:300px}
+.sfig figcaption{color:var(--soft);font-size:14px;margin-top:10px;max-width:60ch}
+.st{fill:var(--step)}.stt{fill:var(--stepTop)}.sts{fill:var(--stepSh)}.st.cur{fill:var(--acc)}
+.base{stroke:var(--ink);stroke-width:2}.tok{fill:var(--ink)}
+svg .ann{font:600 14px var(--ui)}svg .ann.up{fill:var(--ok)}svg .ann.dn{fill:var(--no)}svg .startl{font:700 13px var(--ui);fill:var(--ink)}
+.tips{margin-top:clamp(28px,4vw,44px)}
+.tips ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tips li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:400 17px/1.45 var(--read)}
+.tips [lang=ko] li,#setup[lang=ko] .tips li{font-family:var(--kr);font-size:16px}
+.tips li b{display:block;font:700 15px/1.3 var(--ui);margin-bottom:6px}
+@media(max-width:900px){.tips ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}.sfig{order:-1}.sfig .fig{min-height:220px}}
+@media(max-width:520px){.tips ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="wrap top">
+<div class="tophead"><h1>SR Reading Practice</h1><div class="langseg" role="group" aria-label="Settings language / 설정 언어"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div></div>
+<p class="lede" data-t="lede">An adaptive practice test in the style of Star Reading. The student sees right or wrong after every question. Like the real test, each answer updates an estimate of the student’s level, and the next question is picked to match it.</p>
+</header>
+<div class="wrap setup">
+<form class="panel" id="form" autocomplete="off">
+<div><label class="fl" for="name"><span data-t="nameL">Student’s name</span> <small data-t="opt">(optional)</small></label><input class="txt" id="name" type="text" maxlength="30" placeholder="e.g. Minjun" data-tp="nameP">
+<p class="hint hist" id="hist" hidden><span id="histT"></span><button type="button" class="linkbtn" id="reset" data-t="reset">Reset</button></p></div>
+<fieldset><legend class="fl" data-t="startL">Start level</legend>
+<div class="seg"><input type="radio" name="start" id="s20" value="2"><label for="s20">2.0</label><input type="radio" name="start" id="s25" value="2.5"><label for="s25">2.5</label><input type="radio" name="start" id="s30" value="3"><label for="s30">3.0</label><input type="radio" name="start" id="s35" value="3.5"><label for="s35">3.5</label><input type="radio" name="start" id="s40" value="4"><label for="s40">4.0</label><input type="radio" name="start" id="s45" value="4.5"><label for="s45">4.5</label><input type="radio" name="start" id="s50" value="5"><label for="s50">5.0</label></div>
+<p class="hint" data-t="startH">Pick your best guess of the student’s reading level. The test adjusts from there.</p></fieldset>
+<fieldset><legend class="fl" data-t="lenL">Number of questions</legend>
+<div class="seg"><input type="radio" name="len" id="l10" value="10"><label for="l10">10</label><input type="radio" name="len" id="l20" value="20"><label for="l20">20</label><input type="radio" name="len" id="l34" value="34"><label for="l34">34</label></div>
+<p class="hint" data-t="lenH">34 is the length of the real SR test.</p></fieldset>
+<fieldset><legend class="fl" data-t="modeL">Mode</legend>
+<div class="seg"><input type="radio" name="mode" id="mTeach" value="teach"><label for="mTeach" data-t="teach">Teaching</label><input type="radio" name="mode" id="mTest" value="test"><label for="mTest" data-t="testday">Test-day</label></div>
+<p class="hint" id="modeHint"></p></fieldset>
+<fieldset><legend class="fl" data-t="koL">Korean explanations</legend>
+<div class="seg"><input type="radio" name="ko" id="koOn" value="1"><label for="koOn" data-t="show">Show</label><input type="radio" name="ko" id="koOff" value="0"><label for="koOff" data-t="hide">Hide</label></div>
+<p class="hint" data-t="koH">The test and its buttons stay in English. When this is on, each explanation and tip also appears in Korean.</p></fieldset>
+<button class="btn go" id="start" type="submit" disabled>Loading questions…</button>
+<p class="hint err" id="loadErr" hidden data-t="loadErr">The questions couldn’t load. Check the connection and reload the page.</p>
+</form>
+<figure class="sfig">
+<div class="fig" id="stairsFig"><svg id="stairs" role="img" aria-label="Eleven steps of reading levels from 1.0 to 6.0, with the start step marked"></svg></div>
+<figcaption data-t="cap">Each step is a reading level (grade.month). The yellow step is the starting guess. After every answer the level is re-estimated from all the answers so far, so the first few answers move it a lot and later ones only nudge it.</figcaption>
+</figure>
+</div>
+<section class="wrap tips">
+<h2 data-t="tipsH">Read these together before you start</h2>
+<ul>
+<li><b data-t="tip1h">Read it all first</b><span data-t="tip1">Read the whole sentence or passage before you look at the answers.</span></li>
+<li><b data-t="tip2h">Check every choice</b><span data-t="tip2">Read all the answers. Pick the best one, not the first one that looks OK.</span></li>
+<li><b data-t="tip3h">Find the clue</b><span data-t="tip3">Every answer has a clue in the text. Go back and look for it.</span></li>
+<li><b data-t="tip4h">Harder is good news</b><span data-t="tip4">If a question gets harder, it means you’re doing well. Keep going!</span></li>
+</ul>
+</section>
+<p class="wrap fine" data-t="fine">500 questions written for this page and levelled by hand, so the result is a practice estimate, not an official Star Reading score. Not affiliated with Renaissance.</p>
+</main>
+
+<main id="test" hidden>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:860px;margin-inline:auto;padding:8px max(16px,4vw);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+.qn{font-weight:800;font-variant-numeric:tabular-nums}
+.part{color:var(--soft);font-weight:600}
+.timer{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer em{font-style:normal;display:none}
+.timer.warn{color:var(--no)}.timer.warn em{display:inline}.timer.warn svg{animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.quit{margin-left:auto;background:none;border:0;color:var(--soft);font:600 14px var(--ui);min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.quit:focus-visible{outline:3px solid var(--acc)}
+.prog{height:5px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .35s}
+.card{max-width:860px;margin-inline:auto;padding:22px max(16px,4vw) 0;outline:none}
+.instr{font:600 15px/1.45 var(--ui);color:var(--soft);margin:0 0 14px}
+.instr b{display:block;color:var(--ink);margin-bottom:4px}
+.pas{font:400 20px/1.65 var(--read);padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--paper);margin:0 0 18px}
+.q{font:700 22px/1.45 var(--read);margin:0 0 18px}
+.blank{display:inline-block;min-width:4.6em;border-bottom:3px solid currentColor;margin:0 .12em;text-align:center;line-height:1.05}
+.blank.fill{min-width:0;padding:0 .25em;color:var(--ok)}
+u{text-decoration-thickness:2.5px;text-underline-offset:4px}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 16px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:400 20px/1.35 var(--read);cursor:pointer;transition:border-color .15s,background-color .15s}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bub{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);font:700 15px var(--ui)}
+.otx{flex:1}.om{flex:none;font:800 20px var(--ui)}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
+.opt[aria-pressed=true] .bub{background:var(--ink);color:var(--bg)}
+.opt.right{border-color:var(--ok);background:var(--okBg)}.opt.right .bub{background:var(--ok);border-color:var(--ok);color:var(--bg)}.opt.right .om{color:var(--ok)}
+.opt.wrong{border-color:var(--no);background:var(--noBg)}.opt.wrong .bub{background:var(--no);border-color:var(--no);color:var(--bg)}.opt.wrong .om{color:var(--no)}
+.opt.dim{opacity:.5}.opt:disabled{cursor:default}
+.fb{margin-top:18px;padding:14px 18px;border-radius:14px;border:1.5px solid var(--line);scroll-margin:96px}
+.fb.ok{border-color:var(--ok);background:var(--okBg)}.fb.no{border-color:var(--no);background:var(--noBg)}
+.verdict{display:flex;align-items:center;gap:10px;font:800 24px/1.2 var(--ui);margin:0 0 8px}
+.fb.ok .verdict{color:var(--ok)}.fb.no .verdict{color:var(--no)}
+.ico path{stroke:var(--bg)}
+.fb p{margin:6px 0}
+.tx{font:400 18px/1.5 var(--read)}.tx b{font-family:var(--ui)}
+.tx.kr{font:400 16px/1.6 var(--kr);word-break:keep-all}
+.mini{position:relative;height:54px;max-width:320px;margin:14px 0 6px}
+.mini .sx{display:flex;align-items:flex-end;gap:3px;height:100%}
+.mini i{flex:1;background:var(--step);border-radius:3px 3px 0 0}.mini i.on{background:var(--acc)}
+.mini .tk{position:absolute;width:16px;height:16px;margin:0 0 3px -8px;border-radius:50%;background:var(--ink);transition:left .55s cubic-bezier(.3,1.5,.5,1),bottom .55s cubic-bezier(.3,1.5,.5,1)}
+.nx{font:700 16px/1.4 var(--ui)}
+.lvn{font:400 14px/1.4 var(--ui);color:var(--soft);margin:0 0 4px}.lvn b{color:var(--ink);font-weight:700}
+.act{position:sticky;bottom:0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.keys{color:var(--soft);font-size:14px}
+@media (pointer:coarse){.keys{display:none}}
+@media(max-width:600px){.q{font-size:20px}.pas,.opt{font-size:18px}.act .btn{flex:1}.keys,.pd{display:none}}
+</style>
+<div class="bar"><div class="in">
+<span class="qn" id="qn">Question 1 of 20</span><span class="part" id="part">Part 1 · Vocabulary</span>
+<span class="timer" id="timer" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="tleft">1:45</span><em>Make your best guess!</em></span>
+<button class="quit" id="quit" type="button">Finish early</button>
+</div><div class="prog"><i id="prog"></i></div></div>
+<article class="card" id="card" tabindex="-1">
+<p class="instr" id="instr"></p>
+<div class="pas" id="pas" hidden></div>
+<p class="q" id="q"></p>
+<div class="opts" id="opts" role="group" aria-label="Answer choices"></div>
+<div class="fb" id="fb" hidden aria-live="polite"></div>
+<div class="act"><button class="btn" id="go" type="button" disabled>Check answer</button><span class="keys">Keys: A–D to choose, Enter to check</span></div>
+</article>
+</main>
+
+<main id="results" hidden>
+<style>
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 28px}
+.kf{padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.kf b{display:block;font:800 clamp(26px,4vw,34px)/1.1 var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kf span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.kf.lead{background:var(--acc);border-color:var(--acc);color:#1d2025}.kf.lead span{color:#3b382e}
+.chart .fig{height:clamp(240px,34vw,320px)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:14px;margin:10px 0 0}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lg .a{background:var(--ok)}.lg .b{border:2.5px solid var(--no)}.lg .c{width:22px;height:0;border-radius:0;border-top:2px dashed var(--ink);vertical-align:4px}
+.lg .d{width:22px;height:0;border-radius:0;border-top:3px solid var(--ink);vertical-align:4px}.lg .e{width:22px;height:0;border-radius:0;border-top:1.5px solid var(--soft);vertical-align:4px}
+.gl{stroke:var(--line)}.band{fill:var(--acc);opacity:.25}.est{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}.dv{stroke:var(--soft);stroke-dasharray:3 4}
+.stair{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-linejoin:round;opacity:.75}
+.run{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.dok{fill:var(--ok)}.dno{fill:var(--bg);stroke:var(--no);stroke-width:2.5}
+svg .estl{font:700 13px var(--ui);fill:var(--ink)}
+.vocab{margin-top:34px}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:10px 0 14px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.vwrap{overflow-x:auto}
+.vt{width:100%;border-collapse:collapse}
+.vt th{font:700 13px var(--ui);color:var(--soft);text-align:left;padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.vt td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.vt .w b{font:700 18px/1.3 var(--read)}
+.vt .tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--noBg);color:var(--no);font:700 12px/1.6 var(--ui);vertical-align:2px;white-space:nowrap}
+.vt .tag.ch{background:var(--paper);color:var(--soft);border:1px solid var(--line)}
+.vt .pos{color:var(--soft);white-space:nowrap}
+.vt .ko{font-family:var(--kr);font-weight:600;min-width:6em;word-break:keep-all}
+.vt .df{min-width:11em}
+.vt .ex{font:400 16px/1.5 var(--read);min-width:15em}
+.vt .ex b{background:var(--mark);border-radius:3px;padding:0 2px}
+.vt .eg{font:600 13px var(--ui);color:var(--soft)}
+.vt.only tbody tr:not(.miss){display:none}
+.vt.nosent .ex,.vt.nosent .exh{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:34px}
+.sk{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.sk .m{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.sk .m i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.sk.low .m i{background:var(--no)}.sk .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.todo{display:grid;gap:10px}
+.todo div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.todo b{display:block}.todo p{margin:4px 0 0;font:400 16px/1.5 var(--ui)}
+.rvw{margin-top:34px}
+.rv{border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.rv summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px;cursor:pointer;font-weight:700;list-style:none}
+.rv summary::-webkit-details-marker{display:none}
+.rv summary:focus-visible{outline:3px solid var(--acc);border-radius:12px}
+.rv .r{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--bg);font-weight:800;flex:none}
+.rv.ok .r{background:var(--ok)}.rv.no .r{background:var(--no)}
+.rv .mt{color:var(--soft);font-weight:500}
+.rv .bd{padding:0 16px 14px;font:400 17px/1.55 var(--read)}.rv .bd p{margin:8px 0}.rv .bd b{font-family:var(--ui)}
+.rv .bd .kr{font:400 15px/1.6 var(--kr);word-break:keep-all}
+.okc{color:var(--ok)}.noc{color:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+#copyBox{width:100%;min-height:160px;margin-top:12px;font:14px/1.5 ui-monospace,Menlo,monospace;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+@media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.kf.lead{grid-column:1/-1}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.vt thead{display:none}.vt,.vt tbody,.vt tr{display:block}.vt tr{padding:12px 2px;border-bottom:1px solid var(--line)}.vt td{display:inline;padding:0;border:0}.vt .pos,.vt .ko{margin-left:10px}.vt .df,.vt .ex{display:block;margin-top:4px;min-width:0}.vt .df{color:var(--soft)}.vt .ex{font-size:15px}}
+@media(max-width:520px){.sk{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em}}
+</style>
+<header class="wrap top">
+<div class="tophead"><h1 id="rt">Practice level</h1><div class="langseg" role="group" aria-label="Results language / 결과 언어"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="ko" aria-pressed="false">한국어</button></div></div>
+<p class="lede" id="rs"></p>
+</header>
+<section class="wrap">
+<div class="figs" id="figs"></div>
+<div class="chart"><h2 data-t="chartH">Question by question: how the estimate settled</h2>
+<div class="fig" id="pathFig"><svg id="path" role="img" aria-label="Chart of the level estimate after each answer, with each question’s level marked right or wrong"></svg></div>
+<p class="lg"><span><i class="d"></i><span data-t="lgEst">Level estimate after each answer</span></span><span><i class="a"></i><span data-t="lgRight">Right</span></span><span><i class="b"></i><span data-t="lgWrong">Wrong</span></span><span><i class="e"></i><span data-t="lgQ">Question level</span></span><span><i class="c"></i><span data-t="lgLevel">Final practice level, with its likely range shaded</span></span></p></div>
+</section>
+<section class="wrap vocab">
+<h2 data-t="vocabH">Key vocabulary from this test</h2>
+<p class="hint" id="vnote"></p>
+<div class="vbar">
+<div class="vseg" role="group"><button type="button" id="vAll" aria-pressed="true" data-t="vAll">All words</button><button type="button" id="vMiss" aria-pressed="false" data-t="vMiss">Missed only</button></div>
+<label class="chk"><input type="checkbox" id="vSent"><span data-t="vSent">Sentences</span></label>
+<button class="btn ghost sm" id="vPdf" type="button" hidden data-t="vPdf">Save printable list</button>
+<button class="btn ghost sm" id="vCopy" type="button" data-t="vCopy">Copy list</button>
+</div>
+<p class="hint err" id="vErr" hidden></p>
+<div class="vwrap"><table class="vt" id="vt"><thead><tr><th data-t="thWord">Word</th><th data-t="thPos">Part of speech</th><th data-t="thKo">Korean</th><th data-t="thDef">Meaning</th><th class="exh" data-t="thEx">From the test</th></tr></thead><tbody id="vbody"></tbody></table></div>
+</section>
+<section class="wrap two">
+<div><h2 data-t="skillsH">Skills, weakest first</h2><div id="skills"></div></div>
+<div><h2 data-t="nextH">Practice next</h2><div class="todo" id="todo"></div></div>
+</section>
+<section class="wrap rvw">
+<h2 data-t="reviewH">Every question</h2><p class="hint" data-t="reviewHint">Wrong answers are open. Clue words are highlighted.</p>
+<div id="review"></div>
+<div class="row"><button class="btn" id="again" type="button" data-t="again">Practice again</button><button class="btn ghost" id="change" type="button" data-t="change">Change settings</button><button class="btn ghost" id="copy" type="button" data-t="copySum">Copy summary</button></div>
+<textarea id="copyBox" hidden readonly aria-label="Text to copy"></textarea>
+</section>
+<p class="wrap fine" data-t="fineR">Practice estimate from this page’s own levelled questions, not an official Star Reading score.</p>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MIN = 1, MAX = 6, LV = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6], ABC = 'ABCD';
+
+const SK = {
+  vocab: ['Vocabulary in context', 'Read the whole sentence first. Then try each answer in the blank and read the sentence again. Which one makes sense?'],
+  synonym: ['Same meaning', 'Find the word that means the SAME. Try it in place of the underlined word. Does the sentence still mean the same thing?'],
+  antonym: ['Opposite meaning', 'OPPOSITE means the meaning flips, like hot and cold. Watch out for a choice that means the same!'],
+  multi: ['Words with two meanings', 'Some words have more than one meaning. The other words in the sentence tell you which meaning fits.'],
+  parts: ['Word parts', 'Break the word into parts. re- means “again,” -ful means “full of,” and un- means “not.”'],
+  context: ['Context clues', 'Look at the words and sentences around the blank or the new word. They give you clues.'],
+  detail: ['Finding details', 'The answer is in the text. Go back and find the sentence that says it.'],
+  sequence: ['Order of events', 'Look for time words: first, next, then, after that, last.'],
+  cause: ['Cause and effect', 'Ask WHY it happened. Look for clue words like because and so.'],
+  main: ['Main idea', 'Ask: what is the WHOLE passage mostly about? The right answer fits every sentence, not just one.'],
+  infer: ['Reading between the lines', 'The text doesn’t say it directly. Put the clues together with what you already know.'],
+  character: ['Characters', 'Look at what the character says and does. Actions show feelings.'],
+  purpose: ['Author’s purpose', 'Ask: why did the author write this? To tell a story, to teach facts, or to make you do or believe something?'],
+  craft: ['Author’s craft', 'Ask: why did the author write it THIS way? Look at special punctuation, word choices, and how the text is built.'],
+  factop: ['Fact or opinion', 'A fact can be checked. An opinion is what someone thinks or feels. Look for words like best, I think, and should.'],
+  figurative: ['Figurative language', 'The words don’t mean exactly what they say. Make a picture in your head. What is the writer really saying?'],
+  theme: ['Lesson or theme', 'Ask: what did the character learn? That lesson is the theme.'],
+  predict: ['Predicting', 'Use the clues to make your best guess about what will happen next.'],
+  compare: ['Compare and contrast', 'Look for how things are the same and how they are different. Words like but, while, and both help.'],
+  pov: ['Who is telling', 'Look for I, me, and my. What clues tell you who is talking?'],
+  evidence: ['Finding evidence', 'Pick the sentence that PROVES the answer, not one that is only true.'],
+  view: ['Author’s point of view', 'Ask: what does the author think? Look for words like I think, I disagree, and should, and for the reasons the author gives.']
+};
+const SKK = {
+  vocab: ['문맥 속 어휘', '먼저 문장 전체를 읽어요. 그다음 보기를 하나씩 빈칸에 넣어 다시 읽어 보고, 뜻이 통하는 것을 골라요.'],
+  synonym: ['같은 뜻의 단어', '같은 뜻의 단어를 찾아요. 밑줄 친 단어 자리에 넣어 보고 뜻이 그대로인지 확인해요.'],
+  antonym: ['반대 뜻의 단어', 'OPPOSITE는 뜻이 반대라는 말이에요(hot ↔ cold). 같은 뜻의 보기에 속지 마세요!'],
+  multi: ['뜻이 여러 개인 단어', '뜻이 여러 개인 단어가 있어요. 문장의 다른 단어들이 어떤 뜻인지 알려 줘요.'],
+  parts: ['단어의 구성', '단어를 나눠 봐요. re-는 ‘다시’, -ful은 ‘~이 가득한’, un-은 ‘~이 아닌’이라는 뜻이에요.'],
+  context: ['문맥 단서', '빈칸이나 새 단어 주변의 단어와 문장을 살펴봐요. 거기에 단서가 있어요.'],
+  detail: ['세부 내용 찾기', '답은 글 속에 있어요. 돌아가서 답이 나온 문장을 찾아요.'],
+  sequence: ['사건의 순서', 'first, next, then, after that, last 같은 순서를 나타내는 말을 찾아요.'],
+  cause: ['원인과 결과', '왜 그런 일이 일어났는지 생각해요. because, so 같은 말이 단서예요.'],
+  main: ['중심 생각', '글 전체가 주로 무엇에 대한 것인지 생각해요. 정답은 한 문장이 아니라 모든 문장에 맞아요.'],
+  infer: ['추론하기', '글에 직접 나오지 않아요. 단서와 이미 알고 있는 것을 합쳐서 생각해요.'],
+  character: ['인물 파악', '인물이 하는 말과 행동을 살펴봐요. 행동이 감정을 보여 줘요.'],
+  purpose: ['글쓴이의 목적', '글쓴이가 왜 이 글을 썼을까요? 이야기하려고, 정보를 주려고, 아니면 설득하려고?'],
+  craft: ['글쓴이의 표현 방법', '왜 이렇게 썼을까요? 특별한 문장 부호, 단어 선택, 글의 짜임을 살펴봐요.'],
+  factop: ['사실과 의견', '사실은 확인할 수 있어요. 의견은 누군가의 생각이나 느낌이에요. best, I think, should 같은 말을 찾아요.'],
+  figurative: ['비유적 표현', '글자 그대로의 뜻이 아니에요. 머릿속에 그림을 그려 보고, 글쓴이가 정말 하려는 말을 생각해요.'],
+  theme: ['교훈과 주제', '인물이 무엇을 배웠는지 생각해요. 그 교훈이 주제예요.'],
+  predict: ['예측하기', '단서를 이용해서 다음에 일어날 일을 가장 그럴듯하게 짐작해요.'],
+  compare: ['비교와 대조', '같은 점과 다른 점을 찾아요. but, while, both 같은 말이 도움이 돼요.'],
+  pov: ['화자 찾기', 'I, me, my를 찾아요. 누가 말하고 있는지 단서를 모아요.'],
+  evidence: ['근거 찾기', '그냥 맞는 문장이 아니라 답을 증명하는 문장을 골라요.'],
+  view: ['글쓴이의 관점', '글쓴이가 어떻게 생각하는지 찾아요. I think, I disagree, should 같은 말과 글쓴이가 드는 이유를 살펴봐요.']
+};
+
+const L = {
+  en: {
+    lede: 'An adaptive practice test in the style of Star Reading. The student sees right or wrong after every question. Like the real test, each answer updates an estimate of the student’s level, and the next question is picked to match it.',
+    nameL: 'Student’s name', opt: '(optional)', nameP: 'e.g. Minjun',
+    histT: 'On this device, {name} has answered {n} questions correctly. Those questions won’t come back.', histT0: 'On this device, this student has answered {n} questions correctly. Those questions won’t come back.', reset: 'Reset', resetArm: 'Tap again to reset',
+    startL: 'Start level', startH: 'Pick your best guess of the student’s reading level. The test adjusts from there.',
+    lenL: 'Number of questions', lenH: '34 is the length of the real SR test.',
+    modeL: 'Mode', teach: 'Teaching', testday: 'Test-day',
+    hintTeach: 'No timer. Questions are pitched a little below the estimate, so the student gets about 3 of every 4 right. Best for learning.',
+    hintTest: 'Real SR time limits: 1:45 per question in Part 1 and 2:30 in Part 2, with a clock warning at 15 seconds. Questions are pitched close to the estimate, like the real test.',
+    koL: 'Korean explanations', show: 'Show', hide: 'Hide', koH: 'The test and its buttons stay in English. When this is on, each explanation and tip also appears in Korean.',
+    start: 'Start the test', loading: 'Loading questions…', loadErr: 'The questions couldn’t load. Check the connection and reload the page.',
+    cap: 'Each step is a reading level (grade.month). The yellow step is the starting guess. After every answer the level is re-estimated from all the answers so far, so the first few answers move it a lot and later ones only nudge it.',
+    annUp: '↑ Right answers nudge the estimate up', annDn: '↓ Wrong answers nudge it down', annUpS: '↑ Right: up a little', annDnS: '↓ Wrong: down a little', stStart: 'Start',
+    tipsH: 'Read these together before you start',
+    tip1h: 'Read it all first', tip1: 'Read the whole sentence or passage before you look at the answers.',
+    tip2h: 'Check every choice', tip2: 'Read all the answers. Pick the best one, not the first one that looks OK.',
+    tip3h: 'Find the clue', tip3: 'Every answer has a clue in the text. Go back and look for it.',
+    tip4h: 'Harder is good news', tip4: 'If a question gets harder, it means you’re doing well. Keep going!',
+    fine: '500 questions written for this page and levelled by hand, so the result is a practice estimate, not an official Star Reading score. Like the real test, Part 1 is vocabulary-in-context sentences and Part 2 mixes reading skills. Test-day mode uses Renaissance’s standard time limits for grades 3–12. Not affiliated with Renaissance.',
+    lvlAbout: 'practice level about {x}', lvlHigh: 'practice level 6.0 or higher', lvlLow: 'practice level under 1.0',
+    rs: 'Likely between {lo} and {hi}. {n} questions in {mode} mode, starting at {start}{to}. {date}.', rsTo: ', {k} timed out', rsFew: ' Too few questions for a steady estimate.',
+    kLevel: 'Practice level (grade.month)', kRight: 'Right answers, {pct}%', kBest: 'Hardest question answered right', kTime: 'Average time per question', sec: '{s} s', kRush: 'Rushed answers', kRushW: 'Rushed answers, {w} wrong',
+    chartH: 'Question by question: how the estimate settled', lgRight: 'Right', lgWrong: 'Wrong', lgLevel: 'Final practice level, with its likely range shaded', lgEst: 'Level estimate after each answer', lgQ: 'Question level', part1: 'Part 1', part2: 'Part 2', about: 'about {x}',
+    vocabH: 'Key vocabulary from this test', vnote: '{n} words: answers, answer choices, and the words the questions asked about.', vnoteMiss: ' The {m} words from missed questions come first.',
+    vAll: 'All words', vMiss: 'Missed only', vSent: 'Sentences', vPdf: 'Save printable list', vCopy: 'Copy list',
+    thWord: 'Word', thPos: 'Part of speech', thKo: 'Korean', thDef: 'Meaning', thEx: 'From the test',
+    tagMiss: 'missed', tagChoice: 'choice', eg: 'Example:', inChoice: 'Answer choice in question {q}', inAns: 'Answer to question {q}',
+    saving: 'Saving…', saved: 'Saved', saveDeclined: 'Not saved', saveNo: 'The file couldn’t be saved here. Open this page in a browser or on a computer to save it.',
+    skillsH: 'Skills, weakest first', nextH: 'Practice next', noMiss: 'No misses', noMissT: 'Every answer was right. Start higher next time to find the ceiling.',
+    slow: 'Slow down', slowT: '{k} answers came in under 6 seconds (12 with a passage), and {w} of them were wrong. Read the whole question and every choice before picking.',
+    nextStart: 'Next start level: {x}', nextStartT: 'The estimate settles fastest when the starting guess is close to the practice level.',
+    revWords: 'Review the words', revWordsT: '{m} words came from missed questions. They are at the top of Key vocabulary above.',
+    reviewH: 'Every question', reviewHint: 'Wrong answers are open. Clue words are highlighted.', qN: 'Question {i}', lvl: 'level {x}', tOut: 'timed out', given: 'Answer given:', correct: 'Correct:', noAns: 'no answer', why: 'Why:', koWhy: '설명:',
+    again: 'Practice again', change: 'Change settings', copySum: 'Copy summary', copied: 'Copied', copyBelow: 'Copy the text below',
+    fineR: 'Practice estimate from this page’s own levelled questions, not an official Star Reading score.',
+    sumTitle: 'SR practice: {name}, {date}', sumLevel: 'Practice level about {x} (likely {lo}–{hi})', sumRight: 'Right: {r}/{n} ({pct}%), {mode} mode, start {start}', sumPath: 'Path:', sumPractice: 'Practice:', sumNone: 'no missed skills', sumRush: 'Rushed answers: {k} ({w} wrong)', sumWords: 'Words to review:',
+    student: 'Student', pdfTitle: 'Vocabulary from the SR practice test', pdfSub: '{name} · {date} · practice level about {x}', pdfKey: '★ = word from a missed question',
+    pdfMissed: 'Words from missed questions', pdfOther: 'Other words from the test', pdfPage: 'Page {i} of {n}', fileVocab: 'vocab',
+    listTitle: 'SR practice vocabulary: {name}, {date}', listKey: '★ = from a missed question'
+  },
+  ko: {
+    lede: 'Star Reading(SR) 방식의 적응형 연습 시험이에요. 문제를 풀 때마다 정답 여부와 설명이 바로 나와요. 실제 시험처럼 답할 때마다 학생의 레벨을 다시 추정하고, 그 레벨에 맞는 다음 문제를 골라요.',
+    nameL: '학생 이름', opt: '(선택)', nameP: '예: 민준',
+    histT: '이 기기에서 {name} 학생이 맞힌 문제 {n}개는 다시 나오지 않아요.', histT0: '이 기기에서 이 학생이 맞힌 문제 {n}개는 다시 나오지 않아요.', reset: '초기화', resetArm: '한 번 더 누르면 초기화',
+    startL: '시작 레벨', startH: '학생의 읽기 레벨로 짐작되는 단계를 고르세요. 시험이 답에 따라 알아서 조절해요.',
+    lenL: '문항 수', lenH: '34문항은 실제 SR 시험과 같은 길이예요.',
+    modeL: '모드', teach: '학습 모드', testday: '실전 모드',
+    hintTeach: '타이머가 없어요. 추정 레벨보다 조금 쉬운 문제가 나와서 네 문제 중 세 문제 정도를 맞히게 돼요. 공부할 때 좋아요.',
+    hintTest: '실제 SR 제한 시간(1부 문항당 1분 45초, 2부 2분 30초)과 15초 전 시계 경고가 있어요. 실제 시험처럼 추정 레벨에 가까운 문제가 나와요.',
+    koL: '한국어 설명', show: '보기', hide: '숨기기', koH: '시험 문제와 버튼은 영어로 나와요. 켜 두면 문제마다 설명과 팁이 한국어로도 나와요.',
+    start: '시험 시작하기', loading: '문제를 불러오는 중…', loadErr: '문제를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.',
+    cap: '각 계단은 읽기 레벨(학년.개월)이에요. 노란 계단은 처음 짐작한 레벨이에요. 답할 때마다 지금까지의 모든 답으로 레벨을 다시 추정해서, 처음 몇 문제는 크게 움직이고 뒤로 갈수록 조금씩만 움직여요.',
+    annUp: '↑ 맞히면 추정 레벨이 조금 올라가요', annDn: '↓ 틀리면 조금 내려가요', annUpS: '↑ 맞히면 조금 위로', annDnS: '↓ 틀리면 조금 아래로', stStart: '시작',
+    tipsH: '시작하기 전에 함께 읽어 보세요',
+    tip1h: '끝까지 먼저 읽기', tip1: '답을 보기 전에 문장이나 글을 끝까지 읽어요.',
+    tip2h: '보기 모두 확인하기', tip2: '보기를 모두 읽고, 처음 괜찮아 보이는 답이 아니라 가장 알맞은 답을 골라요.',
+    tip3h: '단서 찾기', tip3: '정답에는 글 속에 단서가 있어요. 다시 돌아가서 찾아봐요.',
+    tip4h: '어려워지면 좋은 신호', tip4: '문제가 어려워졌다면 잘하고 있다는 뜻이에요. 계속 힘내요!',
+    fine: '이 페이지를 위해 직접 쓰고 레벨을 정한 500문항이라, 결과는 공식 Star Reading 점수가 아닌 연습용 추정치예요. 실제 시험처럼 1부는 문맥 속 어휘, 2부는 여러 읽기 기술 문제예요. 실전 모드는 Renaissance의 3–12학년 기본 제한 시간을 따라요. Renaissance와는 관련이 없어요.',
+    lvlAbout: '연습 레벨 약 {x}', lvlHigh: '연습 레벨 6.0 이상', lvlLow: '연습 레벨 1.0 미만',
+    rs: '대략 {lo}–{hi} 사이예요. {mode}, {n}문항, 시작 레벨 {start}{to}. {date}.', rsTo: ', 시간 초과 {k}문항', rsFew: ' 문항 수가 적어서 추정이 정확하지 않을 수 있어요.',
+    kLevel: '연습 레벨 (학년.개월)', kRight: '정답 수 ({pct}%)', kBest: '맞힌 문제 중 가장 높은 레벨', kTime: '문항당 평균 시간', sec: '{s}초', kRush: '너무 빨리 푼 문제', kRushW: '너무 빨리 푼 문제 (오답 {w}개)',
+    chartH: '문항별 추정 레벨 변화', lgRight: '정답', lgWrong: '오답', lgLevel: '최종 연습 레벨 (색칠된 부분은 예상 범위)', lgEst: '답할 때마다 다시 계산한 추정 레벨', lgQ: '문항 레벨', part1: '1부', part2: '2부', about: '약 {x}',
+    vocabH: '이번 시험의 핵심 어휘', vnote: '단어 {n}개: 정답, 보기, 뜻을 물어본 단어예요.', vnoteMiss: ' 틀린 문제의 단어 {m}개가 먼저 나와요.',
+    vAll: '전체', vMiss: '틀린 문제만', vSent: '예문', vPdf: '인쇄용 목록 저장', vCopy: '목록 복사',
+    thWord: '단어', thPos: '품사', thKo: '한국어 뜻', thDef: '영어 뜻', thEx: '시험 속 문장',
+    tagMiss: '틀림', tagChoice: '보기', eg: '예문:', inChoice: '{q}번 문제의 보기', inAns: '{q}번 문제의 정답',
+    saving: '저장 중…', saved: '저장됨', saveDeclined: '저장 안 함', saveNo: '여기서는 파일을 저장할 수 없어요. 브라우저나 컴퓨터에서 이 페이지를 열어 저장해 주세요.',
+    skillsH: '기술별 결과 (약한 순)', nextH: '다음에 연습할 것', noMiss: '틀린 문제 없음', noMissT: '모두 맞혔어요. 다음에는 더 높은 레벨에서 시작해 보세요.',
+    slow: '천천히 풀기', slowT: '{k}문제를 너무 빨리(6초 미만, 지문이 있으면 12초 미만) 풀었고 그중 {w}문제를 틀렸어요. 문제와 보기를 끝까지 읽고 고르도록 지도해 주세요.',
+    nextStart: '다음 시작 레벨: {x}', nextStartT: '시작 레벨이 연습 레벨과 가까울수록 추정이 빨리 자리를 잡아요.',
+    revWords: '단어 복습', revWordsT: '틀린 문제에서 나온 단어가 {m}개예요. 위의 핵심 어휘 목록 맨 위에 있어요.',
+    reviewH: '전체 문제 다시 보기', reviewHint: '틀린 문제는 펼쳐져 있어요. 단서가 되는 말은 형광펜으로 표시돼요.', qN: '{i}번', lvl: '레벨 {x}', tOut: '시간 초과', given: '고른 답:', correct: '정답:', noAns: '답 없음', why: 'Why:', koWhy: '설명:',
+    again: '다시 풀기', change: '설정 바꾸기', copySum: '요약 복사', copied: '복사됨', copyBelow: '아래 글을 복사하세요',
+    fineR: '이 페이지의 문항으로 낸 연습용 추정치이며, 공식 Star Reading 점수가 아니에요.',
+    sumTitle: 'SR 연습 시험: {name}, {date}', sumLevel: '연습 레벨 약 {x} (예상 범위 {lo}–{hi})', sumRight: '정답 {r}/{n} ({pct}%), {mode}, 시작 레벨 {start}', sumPath: '레벨 변화:', sumPractice: '연습할 기술:', sumNone: '틀린 기술 없음', sumRush: '너무 빨리 푼 문제: {k}개 (오답 {w}개)', sumWords: '복습할 단어:',
+    student: '학생', pdfTitle: 'SR 연습 시험 어휘', pdfSub: '{name} · {date} · 연습 레벨 약 {x}', pdfKey: '★ = 틀린 문제의 단어',
+    pdfMissed: '틀린 문제의 단어', pdfOther: '그 밖의 시험 단어', pdfPage: '{i} / {n} 쪽', fileVocab: '어휘',
+    listTitle: 'SR 연습 시험 어휘: {name}, {date}', listKey: '★ = 틀린 문제의 단어'
+  }
+};
+
+let ITEMS = [], BY = {}, VOC = {}, FM = Object.create(null), bankState = 'loading', DL = null;
+const BANK = Promise.all(['questions.json', 'vocab.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })));
+const ICON = {
+  ok: '<svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.4l3.3 3.3L17.2 8.8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  no: '<svg class="ico" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg>'
+};
+const S = {view: 'setup', set: {name: '', start: 3, len: 20, mode: 'teach', ko: true, lang: /^ko/i.test(navigator.language || '') ? 'ko' : 'en'}, run: null};
+let tick = null, qArm = 0, rArm = 0, pathData = null, R = null, vOnly = false;
+
+function t(k, v){
+  const d = L[S.set.lang] || L.en;
+  let s = d[k] != null ? d[k] : (L.en[k] != null ? L.en[k] : k);
+  if (v) s = s.replace(/\{(\w+)\}/g, (m, x) => v[x] != null ? v[x] : m);
+  return s;
+}
+const skN = k => (S.set.lang === 'ko' ? SKK : SK)[k][0];
+const skT = k => (S.set.lang === 'ko' ? SKK : SK)[k][1];
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[ch]);
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const f1 = n => n.toFixed(1);
+const blankIn = s => /_{3,}/.test(s || '');
+const stepH = j => 14 + j * 8;
+const modeName = () => t(S.set.mode === 'teach' ? 'teach' : 'testday');
+function today(){
+  const d = new Date();
+  return S.set.lang === 'ko' ? d.toLocaleDateString('ko-KR', {year: 'numeric', month: 'long', day: 'numeric'}) : d.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+}
+function ymd(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const x = a[i]; a[i] = a[j]; a[j] = x; }
+  return a;
+}
+function rich(text, clues, fill){
+  let h = esc(text);
+  if (clues && clues.length){
+    const re = new RegExp('(' + clues.map(c => reEsc(esc(c))).sort((x, y) => y.length - x.length).join('|') + ')', 'g');
+    h = h.replace(re, '<mark>$1</mark>');
+  }
+  h = h.replace(/\[\[(.+?)\]\]/g, '<u>$1</u>');
+  return h.replace(/_{3,}/g, () => fill != null ? '<span class="blank fill">' + esc(fill) + '</span>' : '<span class="blank" role="img" aria-label="blank"></span>');
+}
+
+/* ---------- word forms and key vocabulary ---------- */
+const IRREG = {lose: ['lost'], teeth: ['tooth'], shake: ['shook'], shrink: ['shrank', 'shrunk'], dig: ['dug'], swim: ['swam'], grow: ['grew', 'grown'], bear: ['bore'], send: ['sent'], freeze: ['froze'], fly: ['flew', 'flown'], eat: ['ate', 'eaten'], sing: ['sang', 'sung'], build: ['built'], break: ['broke', 'broken'], sell: ['sold'], hide: ['hid', 'hidden'], throw: ['threw', 'thrown'], wear: ['wore', 'worn'], hear: ['heard'], draw: ['drew', 'drawn'], forget: ['forgot', 'forgotten'], run: ['ran'], sleep: ['slept'], forbid: ['forbade', 'forbidden'], feed: ['fed'], slide: ['slid'], catch: ['caught']};
+function formsOf(w){
+  const f = [w, w + 's', w + 'es', w + 'd', w + 'ed', w + 'ing', w + 'er', w + 'ers', w + 'ly'];
+  if (/e$/.test(w)) f.push(w.slice(0, -1) + 'ing');
+  if (/[^aeiou]y$/.test(w)){ const s = w.slice(0, -1); f.push(s + 'ies', s + 'ied', s + 'ier', s + 'iest'); }
+  if (/(^|[^aeiou])[aeiou][bdgmnprt]$/.test(w)){ const d = w + w.slice(-1); f.push(d + 'ing', d + 'ed', d + 'er'); }
+  return f.concat(IRREG[w] || []);
+}
+function wordRe(w){
+  const parts = w.toLowerCase().split(/\s+/), n = parts.length;
+  const src = parts.map((x, i) => i === 0 ? '(?:' + formsOf(x).map(reEsc).join('|') + ')' : reEsc(x) + (i === n - 1 ? '(?:s|es)?' : '')).join('\\s+');
+  return new RegExp('\\b' + src + '\\b', 'i');
+}
+function plainText(s, fill){ return (s || '').replace(/\[\[(.+?)\]\]/g, '$1').replace(/_{3,}/g, () => fill || '___'); }
+function sentencesOf(s){
+  const x = s.replace(/\b(Mr|Ms|Mrs|Dr)\./g, '$1․');
+  const out = [];
+  (x.match(/[^.!?]+[.!?]+[”’"]*|[^.!?]+$/g) || [x]).forEach(p => {
+    p = p.replace(/․/g, '.').trim();
+    if (!p) return;
+    if (out.length && /^[a-z]/.test(p)) out[out.length - 1] += ' ' + p; else out.push(p);
+  });
+  return out;
+}
+function buildFM(){
+  FM = Object.create(null);
+  const all = Object.keys(VOC);
+  all.forEach(w => { if (/\s/.test(w)) FM[w] = w; else formsOf(w).forEach(f => { if (!(f in FM)) FM[f] = w; }); });
+  all.forEach(w => { FM[w] = w; });
+  all.forEach(w => { (VOC[w].alt || []).forEach(a => { FM[a] = w; }); });
+}
+function tokensOf(it){
+  const out = [];
+  (it.v || []).forEach(w => out.push([w, 'key', true]));
+  ((it.t || '') + ' ' + it.q).replace(/\[\[(.+?)\]\]/g, (m, u) => { const x = u.toLowerCase().replace(/[.!?]+$/, ''); if (/^[a-z][a-z'-]*$/.test(x)) out.push([x, 'key', false]); return m; });
+  it.o.forEach((o, i) => { const x = o.trim().replace(/[.!?]+$/, ''); if (/^[a-z][a-z'-]*$/.test(x)) out.push([x, i === it.a ? 'key' : 'choice', false]); });
+  return out;
+}
+function itemWords(it){
+  const m = new Map();
+  tokensOf(it).forEach(([x, role, exact]) => { const k = exact ? (VOC[x] ? x : null) : FM[x]; if (k && m.get(k) !== 'key') m.set(k, role); });
+  return m;
+}
+function exampleFor(w, it){
+  const v = VOC[w] || {};
+  if (v.pref && v.ex) return {s: v.ex, re: null, fromTest: false};
+  const fill = it.o[it.a];
+  const sents = sentencesOf([plainText(it.t, fill), plainText(it.q, fill)].filter(Boolean).join(' '));
+  const tries = [wordRe(w)];
+  if (/\s/.test(w)) tries.push(wordRe(w.split(/\s+/)[0]));
+  (v.alt || []).forEach(a => tries.push(wordRe(a)));
+  for (const re of tries){ const s = sents.find(x => re.test(x)); if (s) return {s, re, fromTest: true}; }
+  if (v.ex) return {s: v.ex, re: null, fromTest: false};
+  return {s: null};
+}
+const choiceEx = w => (VOC[w] && VOC[w].ex) ? {s: VOC[w].ex, re: null, fromTest: false} : {s: null};
+
+/* ---------- settings and per-student history ---------- */
+function saveSet(){ try { localStorage.setItem('srp-settings', JSON.stringify(S.set)); } catch (e) {} }
+function cleanSet(){
+  const s = S.set;
+  s.start = Number(s.start); s.len = Number(s.len);
+  if (![2, 2.5, 3, 3.5, 4, 4.5, 5].includes(s.start)) s.start = 3;
+  if (![10, 20, 34].includes(s.len)) s.len = 20;
+  if (s.mode !== 'teach' && s.mode !== 'test') s.mode = 'teach';
+  if (s.lang !== 'en' && s.lang !== 'ko') s.lang = 'en';
+  s.ko = s.ko !== false;
+  s.name = String(s.name || '').slice(0, 30);
+}
+function loadSet(){ try { const v = JSON.parse(localStorage.getItem('srp-settings') || 'null'); if (v && typeof v === 'object') Object.assign(S.set, v); } catch (e) {} }
+const histKey = () => 'srp-hist:' + (S.set.name.trim().toLowerCase() || '_');
+function loadHist(){
+  try { const h = JSON.parse(localStorage.getItem(histKey()) || 'null'); if (h && Array.isArray(h.right) && Array.isArray(h.runs)) return h; } catch (e) {}
+  return {right: [], runs: []};
+}
+function saveHist(A){
+  try {
+    const h = loadHist(), right = new Set(h.right);
+    A.forEach(a => { if (a.ok) right.add(a.id); });
+    h.right = Array.from(right); h.runs = h.runs.slice(-1).concat([A.map(a => a.id)]);
+    localStorage.setItem(histKey(), JSON.stringify(h));
+  } catch (e) {}
+}
+function histLine(){
+  const n = loadHist().right.length, nm = S.set.name.trim();
+  $('#hist').hidden = !n;
+  if (n) $('#histT').textContent = t(nm ? 'histT' : 'histT0', {name: nm, n});
+  rArm = 0; $('#reset').textContent = t('reset');
+}
+function applySet(){
+  $('#name').value = S.set.name;
+  $$('#form input[type=radio]').forEach(r => { r.checked = (r.name === 'ko' ? (S.set.ko ? '1' : '0') : String(S.set[r.name])) === r.value; });
+  $('#modeHint').textContent = t(S.set.mode === 'teach' ? 'hintTeach' : 'hintTest');
+  histLine(); drawStairs();
+}
+function setStartBtn(){
+  const b = $('#start');
+  b.disabled = bankState !== 'ok';
+  b.textContent = t(bankState === 'ok' ? 'start' : 'loading');
+  $('#loadErr').hidden = bankState !== 'err';
+}
+function applyLang(){
+  $$('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $$('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
+  $('#setup').lang = S.set.lang; $('#results').lang = S.set.lang;
+  $$('.langseg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.set.lang)));
+  $('#modeHint').textContent = t(S.set.mode === 'teach' ? 'hintTeach' : 'hintTest');
+  setStartBtn(); histLine(); drawStairs();
+  if (S.view === 'results' && S.run && S.run.ans.length){ renderResults(); requestAnimationFrame(drawPath); }
+}
+
+function drawStairs(){
+  const box = $('#stairsFig'), s = $('#stairs'), W = box.clientWidth, H = box.clientHeight;
+  if (!W || !H) return;
+  const L0 = 6, Rm = 6, T = 10, B = 28, sw = (W - L0 - Rm) / LV.length, ih = H - T - B, narrow = W < 520;
+  const si = LV.indexOf(S.set.start);
+  let g = '';
+  LV.forEach((v, i) => {
+    const h = ih * (0.12 + 0.7 * i / (LV.length - 1)), x = L0 + i * sw, y = T + ih - h;
+    g += `<rect class="st${i === si ? ' cur' : ''}" x="${x + 1}" y="${y}" width="${sw - 2}" height="${h}" rx="3"/>`;
+    if (i !== si) g += `<rect class="stt" x="${x + 1}" y="${y}" width="${sw - 2}" height="5" rx="2"/><rect class="sts" x="${x + sw - 5}" y="${y + 5}" width="4" height="${h - 5}"/>`;
+    if (sw >= 40 || i % 2 === 0) g += `<text x="${x + sw / 2}" y="${H - 8}" text-anchor="middle">${sw >= 40 ? f1(v) : v}</text>`;
+  });
+  g += `<line class="base" x1="${L0}" x2="${W - Rm}" y1="${T + ih + 1}" y2="${T + ih + 1}"/>`;
+  if (si >= 0){
+    const h = ih * (0.12 + 0.7 * si / (LV.length - 1)), cx = L0 + si * sw + sw / 2, y = T + ih - h, r = Math.min(11, sw * 0.3);
+    g += `<circle class="tok" cx="${cx}" cy="${y - r - 3}" r="${r}"/><text class="startl" x="${cx}" y="${y - 2 * r - 12}" text-anchor="middle">${esc(t('stStart'))}</text>`;
+  }
+  g += `<text class="ann up" x="${L0 + 4}" y="${T + 16}">${esc(t(narrow ? 'annUpS' : 'annUp'))}</text>`;
+  g += `<text class="ann dn" x="${L0 + 4}" y="${T + 38}">${esc(t(narrow ? 'annDnS' : 'annDn'))}</text>`;
+  s.innerHTML = g;
+}
+
+function show(v){
+  S.view = v;
+  ['setup', 'test', 'results'].forEach(id => { $('#' + id).hidden = id !== v; });
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => { if (v === 'setup') drawStairs(); if (v === 'results') drawPath(); });
+}
+
+/* ---------- adaptive engine ----------
+   Like Star Reading: after every answer the level is re-estimated from ALL answers so far
+   (Bayesian IRT, see estimate()), and the next question is picked near that estimate.
+   Early answers move it a lot; later ones only nudge it. */
+function pick(target, pool, lastSk){
+  const used = new Set(S.run.used), right = new Set(S.run.right || []), recent = new Set(S.run.recent || []);
+  let best = null, bc = Infinity;
+  for (const it of ITEMS){
+    if (used.has(it.id)) continue;
+    const c = Math.abs(it.lv - target) * 10 + (it.p === pool ? 0 : (pool === 'A' ? 12 : 4)) + (it.sk === lastSk ? 1.5 : 0) + (right.has(it.id) ? 40 : recent.has(it.id) ? 3 : 0) + Math.random() * 0.8;
+    if (c < bc){ bc = c; best = it; }
+  }
+  return best;
+}
+function setCur(it){
+  S.run.used.push(it.id);
+  S.run.cur = {id: it.id, order: shuffle(it.o.map((_, i) => i)), sel: null, done: false, t0: Date.now(), ms: 0};
+}
+function startTest(){
+  if (!ITEMS.length) return;
+  const n = S.set.len, h = loadHist();
+  S.run = {ans: [], used: [], cur: null, next: null, secA: Math.max(3, Math.round(n * 10 / 34)), right: h.right, recent: [].concat(...h.runs), saved: false};
+  qArm = 0; $('#quit').textContent = 'Finish early';
+  $('#copyBox').hidden = true;
+  setCur(pick(aimAt(S.set.start), 'A', null));
+  show('test');
+  renderQ();
+}
+function renderQ(){
+  const r = S.run, c = r.cur, it = BY[c.id], i = r.ans.length, n = S.set.len;
+  $('#qn').textContent = `Question ${i + 1} of ${n}`;
+  $('#part').innerHTML = i < r.secA ? 'Part 1<span class="pd"> · Vocabulary</span>' : 'Part 2<span class="pd"> · Reading skills</span>';
+  $('#prog').style.width = (i / n * 100) + '%';
+  const how = it.p === 'A' ? 'Choose the word that best completes the sentence.' : blankIn(it.t) ? 'Read the passage. Choose the answer that best completes it.' : it.t ? 'Read the passage. Then answer the question.' : 'Read the question. Choose the best answer.';
+  $('#instr').innerHTML = (i === r.secA ? '<b>Part 2 starts now: short passages and new kinds of questions.</b>' : '') + esc(how);
+  const pas = $('#pas');
+  pas.hidden = !it.t; pas.innerHTML = it.t ? rich(it.t) : '';
+  $('#q').innerHTML = rich(it.q);
+  $('#opts').innerHTML = c.order.map((oi, k) => `<button class="opt" type="button" data-k="${k}" aria-pressed="false"><span class="bub">${ABC[k]}</span><span class="otx">${esc(it.o[oi])}</span><span class="om" aria-hidden="true"></span></button>`).join('');
+  const fb = $('#fb'); fb.hidden = true; fb.innerHTML = ''; fb.className = 'fb';
+  const go = $('#go'); go.textContent = 'Check answer'; go.disabled = c.sel == null;
+  startTimer();
+  window.scrollTo(0, 0);
+  $('#card').focus({preventScroll: true});
+}
+function choose(k){
+  const c = S.run && S.run.cur;
+  if (!c || c.done) return;
+  c.sel = k;
+  $$('#opts .opt').forEach((b, j) => b.setAttribute('aria-pressed', j === k ? 'true' : 'false'));
+  $('#go').disabled = false;
+}
+function check(to){
+  const r = S.run, c = r && r.cur;
+  if (!c || c.done || (!to && c.sel == null)) return;
+  const it = BY[c.id];
+  stopTimer();
+  c.done = true; c.ms = Date.now() - c.t0;
+  const ok = c.sel != null && c.order[c.sel] === it.a;
+  r.ans.push({id: it.id, lv: it.lv, sk: it.sk, n: it.o.length, ok, sel: c.sel, order: c.order, ms: c.ms, to: !!to});
+  $('#prog').style.width = (r.ans.length / S.set.len * 100) + '%';
+  const kr = c.order.indexOf(it.a);
+  $$('#opts .opt').forEach((b, j) => {
+    b.disabled = true;
+    if (j === kr){ b.classList.add('right'); b.querySelector('.om').textContent = '✓'; }
+    else if (j === c.sel){ b.classList.add('wrong'); b.querySelector('.om').textContent = '✗'; }
+    else b.classList.add('dim');
+  });
+  if (it.t) $('#pas').innerHTML = rich(it.t, it.c, blankIn(it.t) ? it.o[it.a] : null);
+  $('#q').innerHTML = rich(it.q, it.c, blankIn(it.q) ? it.o[it.a] : null);
+  let nx = null;
+  const before = estimate(r.ans.slice(0, -1), S.set.start).m, e = estimate(r.ans, S.set.start), la = r.ans[r.ans.length - 1];
+  la.est = e.m; la.sd = e.sd;
+  if (r.ans.length < S.set.len) nx = pick(aimAt(e.m), r.ans.length < r.secA ? 'A' : 'B', it.sk);
+  r.next = nx ? nx.id : null;
+  renderFb(it, ok, to, nx, before, e.m);
+  const go = $('#go'); go.disabled = false; go.textContent = nx ? 'Next question' : 'See results';
+  go.focus({preventScroll: true});
+  $('#fb').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'});
+}
+const lvIdx = lv => Math.min(LV.length - 1, Math.max(0, (lv - MIN) / 0.5));
+function mini(lv){
+  const fi = lvIdx(lv), i = Math.round(fi);
+  return `<div class="mini" aria-hidden="true"><div class="sx">${LV.map((v, j) => `<i class="${j === i ? 'on' : ''}" style="height:${stepH(j)}%"></i>`).join('')}</div><b class="tk" style="left:${(fi + 0.5) * 100 / LV.length}%;bottom:${stepH(fi)}%"></b></div>`;
+}
+function moveTok(lv){
+  const box = document.querySelector('#fb .mini');
+  if (!box) return;
+  const fi = lvIdx(lv), i = Math.round(fi), tk = box.querySelector('.tk');
+  box.querySelectorAll('i').forEach((el, j) => el.classList.toggle('on', j === i));
+  tk.style.left = (fi + 0.5) * 100 / LV.length + '%'; tk.style.bottom = stepH(fi) + '%';
+}
+function renderFb(it, ok, to, nx, from, now){
+  const fb = $('#fb'), k = S.run.cur.order.indexOf(it.a), nm = S.set.name.trim();
+  const praise = ['Correct!', 'That’s right!', 'Nice reading!', 'You found it!', 'Great thinking!'];
+  let v = ok ? (nm && Math.random() < 0.3 ? `Great job, ${nm}!` : praise[Math.floor(Math.random() * praise.length)]) : 'Not quite.';
+  if (to) v = ok ? 'Time’s up, but your answer was right!' : 'Time’s up!';
+  let h = `<p class="verdict">${ok ? ICON.ok : ICON.no}<span>${esc(v)}</span></p>`;
+  if (!ok) h += `<p class="tx">The answer is <b>${ABC[k]}</b>: ${esc(it.o[it.a])}</p>`;
+  h += `<p class="tx"><b>Why:</b> ${esc(it.why)}</p>`;
+  if (S.set.ko && it.wk) h += `<p class="tx kr" lang="ko"><b>설명:</b> ${esc(it.wk)}</p>`;
+  if (!ok){
+    h += `<p class="tx"><b>Tip:</b> ${esc(SK[it.sk][1])}</p>`;
+    if (S.set.ko) h += `<p class="tx kr" lang="ko"><b>팁:</b> ${esc(SKK[it.sk][1])}</p>`;
+  }
+  if (nx){
+    const d = Math.sign(nx.lv - it.lv);
+    const msg = d > 0 && ok ? '↑ Next one is a little harder. That means you’re doing well!'
+      : d < 0 && !ok ? '↓ Next one is a little easier.'
+      : d === 0 && it.lv >= MAX ? 'You’re on the top step! Here’s another one.'
+      : d === 0 ? 'Same level. Here’s another one.' : 'Here’s the next one.';
+    h += mini(from) + `<p class="lvn">Level estimate: about <b>${lvTxt(now)}</b></p><p class="nx">${msg}</p>`;
+  } else h += '<p class="nx">That was the last question. Let’s see how you did!</p>';
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = h; fb.hidden = false;
+  if (nx) requestAnimationFrame(() => requestAnimationFrame(() => moveTok(now)));
+}
+function next(){
+  const r = S.run;
+  if (r.ans.length >= S.set.len || !r.next){ finish(); return; }
+  setCur(BY[r.next]); r.next = null;
+  renderQ();
+}
+function startTimer(){
+  stopTimer();
+  const el = $('#timer');
+  el.classList.remove('warn');
+  if (S.set.mode !== 'test'){ el.hidden = true; return; }
+  el.hidden = false;
+  const end = Date.now() + (S.run.ans.length < S.run.secA ? 105 : 150) * 1000;
+  const up = () => {
+    const left = Math.max(0, end - Date.now()), s = Math.ceil(left / 1000);
+    $('#tleft').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    el.classList.toggle('warn', s <= 15);
+    if (left <= 0){ stopTimer(); check(true); }
+  };
+  up(); tick = setInterval(up, 250);
+}
+function stopTimer(){ if (tick){ clearInterval(tick); tick = null; } }
+
+/* Level estimate: 3-parameter IRT (guessing = 1/number of choices), posterior mean over a grid.
+   The prior is centred on the start level; PRIOR_SD 0.8 keeps the first few answers from swinging it too far.
+   AIM: how far below the estimate the next question is pitched. Teaching ≈ 3 in 4 right; test-day ≈ 2 in 3
+   right, which is where a question tells the most about the student. */
+const GRID = [], PRIOR_SD = 0.8, AIM = {teach: 0.5, test: 0.2};
+for (let i = 0; i <= 140; i++) GRID.push(0.5 + i * 0.05);
+function post0(start){ return GRID.map(x => { const z = (x - start) / PRIOR_SD; return Math.exp(-(z * z) / 2); }); }
+function postAdd(p, a){
+  const c = 1 / a.n;
+  p = p.map((v, i) => { const P = c + (1 - c) / (1 + Math.exp(-1.6 * (GRID[i] - a.lv))); return v * (a.ok ? P : 1 - P); });
+  const s = p.reduce((x, y) => x + y, 0);
+  return p.map(v => v / s);
+}
+function postMS(p){
+  const s = p.reduce((x, y) => x + y, 0);
+  let m = 0, q = 0;
+  p.forEach((v, i) => { m += v * GRID[i]; });
+  m /= s;
+  p.forEach((v, i) => { q += v * (GRID[i] - m) * (GRID[i] - m); });
+  return {m, sd: Math.sqrt(q / s)};
+}
+function runEst(A, start){ let p = post0(start); return A.map(a => { p = postAdd(p, a); return postMS(p); }); }
+function estimate(A, start){ const r = runEst(A, start); return r.length ? r[r.length - 1] : postMS(post0(start)); }
+function aimAt(m){ return Math.min(MAX, Math.max(MIN, m - AIM[S.set.mode === 'test' ? 'test' : 'teach'])); }
+const lvTxt = m => m > 6.2 ? '6.0+' : m < 0.95 ? '<1.0' : f1(m);
+
+/* ---------- results ---------- */
+function finish(){
+  stopTimer();
+  if (!S.run.saved){ S.run.saved = true; saveHist(S.run.ans); }
+  renderResults(); show('results');
+}
+function vocabFor(A){
+  const map = new Map();
+  A.forEach((a, qi) => {
+    const it = BY[a.id];
+    itemWords(it).forEach((role, w) => {
+      const r = map.get(w);
+      if (!r) map.set(w, {w, role, q: qi + 1, miss: !a.ok, ex: role === 'key' ? exampleFor(w, it) : choiceEx(w)});
+      else {
+        if (!a.ok) r.miss = true;
+        if (role === 'key' && r.role !== 'key'){ r.role = 'key'; r.q = qi + 1; r.ex = exampleFor(w, it); }
+      }
+    });
+  });
+  const rank = r => (r.miss ? 0 : 2) + (r.role === 'key' ? 0 : 1);
+  return Array.from(map.values()).sort((x, y) => rank(x) - rank(y) || x.q - y.q);
+}
+function exCell(r){
+  const x = r.ex;
+  if (x && x.s && x.fromTest){ let h = esc(x.s); if (x.re) h = h.replace(x.re, m => '<b>' + m + '</b>'); return h; }
+  if (x && x.s) return `<span class="eg">${esc(t('eg'))}</span> ${esc(x.s)}`;
+  return `<span class="eg">${esc(t(r.role === 'key' ? 'inAns' : 'inChoice', {q: r.q}))}</span>`;
+}
+function setVFilter(only){
+  vOnly = only;
+  $('#vt').classList.toggle('only', only);
+  $('#vAll').setAttribute('aria-pressed', String(!only)); $('#vMiss').setAttribute('aria-pressed', String(only));
+}
+function renderVocab(VR){
+  const vm = VR.filter(r => r.miss).length;
+  $('#vnote').textContent = t('vnote', {n: VR.length}) + (vm ? t('vnoteMiss', {m: vm}) : '');
+  $('#vMiss').hidden = !vm;
+  setVFilter(vm ? vOnly : false);
+  $('#vbody').innerHTML = VR.map(r => {
+    const e = VOC[r.w];
+    const tags = (r.miss ? `<span class="tag">${esc(t('tagMiss'))}</span>` : '') + (r.role === 'choice' ? `<span class="tag ch">${esc(t('tagChoice'))}</span>` : '');
+    return `<tr class="${r.miss ? 'miss' : ''}"><td class="w"><b>${esc(e.d || e.w)}</b>${tags}</td><td class="pos">${esc(e.pos)}</td><td class="ko" lang="ko">${esc(e.ko)}</td><td class="df">${esc(e.def)}</td><td class="ex">${exCell(r)}</td></tr>`;
+  }).join('');
+}
+function renderResults(){
+  const r = S.run, A = r.ans, n = A.length, right = A.filter(a => a.ok).length;
+  const run = runEst(A, S.set.start), {m, sd} = run.length ? run[run.length - 1] : estimate(A, S.set.start);
+  const nm = S.set.name.trim(), lo = Math.max(0.5, m - sd), hi = Math.min(7, m + sd);
+  const head = m > 6.2 ? t('lvlHigh') : m < 0.95 ? t('lvlLow') : t('lvlAbout', {x: f1(m)});
+  $('#rt').textContent = nm ? nm + ': ' + head : head.charAt(0).toUpperCase() + head.slice(1);
+  const timedOut = A.filter(a => a.to).length;
+  $('#rs').textContent = t('rs', {lo: f1(lo), hi: f1(hi), n, mode: modeName(), start: f1(S.set.start), to: S.set.mode === 'test' ? t('rsTo', {k: timedOut}) : '', date: today()}) + (n < 8 ? t('rsFew') : '');
+  const best = A.reduce((x, a) => a.ok ? Math.max(x, a.lv) : x, 0);
+  const avg = A.reduce((x, a) => x + a.ms, 0) / Math.max(1, n);
+  const rushed = A.filter(a => a.ms < (BY[a.id].t ? 12000 : 6000));
+  const rw = rushed.filter(a => !a.ok).length;
+  const pct = Math.round(right / Math.max(1, n) * 100);
+  const lvl = lvTxt(m);
+  $('#figs').innerHTML = [
+    ['lead', lvl, t('kLevel')],
+    ['', right + '/' + n, t('kRight', {pct})],
+    ['', best ? f1(best) : '–', t('kBest')],
+    ['', t('sec', {s: Math.round(avg / 1000)}), t('kTime')],
+    ['', String(rushed.length), rushed.length ? t('kRushW', {w: rw}) : t('kRush')]
+  ].map(k => `<div class="kf ${k[0]}"><b>${esc(k[1])}</b><span>${esc(k[2])}</span></div>`).join('');
+
+  const VR = vocabFor(A), vm = VR.filter(x => x.miss).length;
+  renderVocab(VR);
+
+  const g = {};
+  A.forEach(a => { g[a.sk] = g[a.sk] || {r: 0, t: 0}; g[a.sk].t++; if (a.ok) g[a.sk].r++; });
+  const rows = Object.keys(g).map(k => ({k, r: g[k].r, t: g[k].t, p: g[k].r / g[k].t})).sort((x, y) => x.p - y.p || y.t - x.t);
+  $('#skills').innerHTML = rows.map(o => `<div class="sk${o.p < 0.6 ? ' low' : ''}"><span>${esc(skN(o.k))}</span><span class="m"><i style="width:${Math.round(o.p * 100)}%"></i></span><span class="n">${o.r}/${o.t}</span></div>`).join('');
+  const weak = rows.filter(o => o.r < o.t).slice(0, 2);
+  const todo = weak.map(o => [`${skN(o.k)} (${o.r}/${o.t})`, skT(o.k)]);
+  if (!weak.length && n) todo.push([t('noMiss'), t('noMissT')]);
+  if (vm) todo.push([t('revWords'), t('revWordsT', {m: vm})]);
+  if (rw >= 2) todo.push([t('slow'), t('slowT', {k: rushed.length, w: rw})]);
+  const ns = Math.min(5, Math.max(2, Math.round(m * 2) / 2));
+  todo.push([t('nextStart', {x: f1(ns)}), t('nextStartT')]);
+  $('#todo').innerHTML = todo.map(x => `<div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('');
+
+  $('#review').innerHTML = A.map((a, i) => {
+    const it = BY[a.id], kr = a.order.indexOf(it.a);
+    const given = a.sel == null ? t('noAns') : `${ABC[a.sel]}: ${it.o[a.order[a.sel]]}`;
+    const pas = it.t ? `<p>${rich(it.t, it.c, blankIn(it.t) ? it.o[it.a] : null)}</p>` : '';
+    const fix = a.ok ? '' : ` · ${esc(t('correct'))} <b class="okc">${ABC[kr]}: ${esc(it.o[it.a])}</b>`;
+    const ko = S.set.ko && it.wk ? `<p class="kr" lang="ko"><b>설명:</b> ${esc(it.wk)}</p>` : '';
+    return `<details class="rv ${a.ok ? 'ok' : 'no'}"${a.ok ? '' : ' open'}><summary><span class="r">${a.ok ? '✓' : '✗'}</span><span>${esc(t('qN', {i: i + 1}))}</span><span class="mt">${esc(skN(a.sk))} · ${esc(t('lvl', {x: f1(a.lv)}))} · ${esc(t('sec', {s: Math.round(a.ms / 1000)}))}${a.to ? ' · ' + esc(t('tOut')) : ''}</span></summary><div class="bd">${pas}<p>${rich(it.q, it.c, blankIn(it.q) ? it.o[it.a] : null)}</p><p>${esc(t('given'))} <b class="${a.ok ? 'okc' : 'noc'}">${esc(given)}</b>${fix}</p><p><b>Why:</b> ${esc(it.why)}</p>${ko}</div></details>`;
+  }).join('');
+
+  R = {m, lo, hi, n, right, pct, weak, rushed: rushed.length, rw, vocab: VR};
+  pathData = {A, m, sd, secA: r.secA, run, start: S.set.start};
+}
+function drawPath(){
+  const box = $('#pathFig'), s = $('#path');
+  if (!pathData) return;
+  const W = box.clientWidth, H = box.clientHeight;
+  if (!W || !H) return;
+  const {A, m, sd, secA, run, start} = pathData, n = A.length, narrow = W < 520;
+  const L0 = 34, Rm = narrow ? 10 : 84, T = 28, B = 28, iw = W - L0 - Rm, ih = H - T - B;
+  const y = v => T + ih * (1 - (Math.min(MAX, Math.max(MIN, v)) - MIN) / (MAX - MIN));
+  const cw = iw / Math.max(n, 1), x = i => L0 + cw * (i + 0.5);
+  let g = '';
+  [1, 2, 3, 4, 5, 6].forEach(v => { g += `<line class="gl" x1="${L0}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}"/><text x="${L0 - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+  g += `<rect class="band" x="${L0}" y="${y(m + sd)}" width="${iw}" height="${Math.max(0, y(m - sd) - y(m + sd))}"/>`;
+  g += `<line class="est" x1="${L0}" x2="${W - Rm}" y1="${y(m)}" y2="${y(m)}"/>`;
+  g += `<text x="${L0}" y="${T - 12}">${esc(t('part1'))}</text>`;
+  if (n > secA){ const xd = L0 + cw * secA; g += `<line class="dv" x1="${xd}" x2="${xd}" y1="${T - 8}" y2="${T + ih}"/><text x="${xd + 6}" y="${T - 12}">${esc(t('part2'))}</text>`; }
+  let d = '', py = 0;
+  A.forEach((a, i) => { const xa = x(i) - cw * 0.42, xb = x(i) + cw * 0.42, ya = y(a.lv); d += i ? ` L${xa} ${py} L${xa} ${ya} L${xb} ${ya}` : `M${xa} ${ya} L${xb} ${ya}`; py = ya; });
+  g += `<path class="stair" d="${d}"/>`;
+  if (run && run.length){ let e = `M${L0} ${y(start)}`; run.forEach((r, i) => { e += ` L${x(i)} ${y(r.m)}`; }); g += `<path class="run" d="${e}"/>`; }
+  const rad = Math.max(3.5, Math.min(7, cw * 0.3));
+  A.forEach((a, i) => { g += `<circle class="${a.ok ? 'dok' : 'dno'}" cx="${x(i)}" cy="${y(a.lv)}" r="${rad}"/>`; });
+  A.forEach((a, i) => { const q = i + 1; if (q === 1 || q === n || (q % 5 === 0 && n - q >= 2)) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${q}</text>`; });
+  const lab = esc(t('about', {x: f1(m)}));
+  g += narrow ? `<text class="estl" x="${W - Rm}" y="${y(m) - 9}" text-anchor="end">${lab}</text>` : `<text class="estl" x="${W - Rm + 8}" y="${y(m) + 4}">${lab}</text>`;
+  s.innerHTML = g;
+}
+
+/* ---------- copy, text list, printable PDF ---------- */
+function summary(){
+  const A = S.run.ans, nm = S.set.name.trim() || t('student');
+  const missed = R.vocab.filter(r => r.miss).map(r => r.w);
+  return [
+    t('sumTitle', {name: nm, date: today()}),
+    t('sumLevel', {x: f1(R.m), lo: f1(R.lo), hi: f1(R.hi)}),
+    t('sumRight', {r: R.right, n: R.n, pct: R.pct, mode: modeName(), start: f1(S.set.start)}),
+    t('sumPath') + ' ' + A.map(a => f1(a.lv) + (a.ok ? '✓' : '✗')).join(' '),
+    t('sumPractice') + ' ' + (R.weak.length ? R.weak.map(o => `${skN(o.k)} ${o.r}/${o.t}`).join(', ') : t('sumNone')),
+    t('sumRush', {k: R.rushed, w: R.rw})
+  ].concat(missed.length ? [t('sumWords') + ' ' + missed.join(', ')] : []).join('\n');
+}
+function vocabRows(){ return R.vocab.filter(r => !vOnly || r.miss); }
+function vocabText(){
+  const nm = S.set.name.trim() || t('student');
+  return [t('listTitle', {name: nm, date: today()}), t('listKey'), ''].concat(vocabRows().map(r => { const e = VOC[r.w]; return `${r.miss ? '★ ' : ''}${e.d || e.w} (${e.pos}) ${e.ko} — ${e.def}`; })).join('\n');
+}
+async function copyText(txt, btn, key){
+  try { await navigator.clipboard.writeText(txt); btn.textContent = t('copied'); }
+  catch (err) { const ta = $('#copyBox'); ta.hidden = false; ta.value = txt; btn.parentElement.after(ta); ta.focus(); ta.select(); btn.textContent = t('copyBelow'); }
+  setTimeout(() => { btn.textContent = t(key); }, 2500);
+}
+function fileName(){
+  const nm = (S.set.name.trim() || t('student')).replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'Student';
+  return `${nm} ${t('fileVocab')} ${ymd()}.pdf`.replace(/\s+/g, ' ');
+}
+async function vocabPdf(rows){
+  if (document.fonts && document.fonts.ready){ try { await document.fonts.ready; } catch (e) {} }
+  const W = 1191, H = 1684, M = 84, GAP = 48, CW = Math.floor((W - 2 * M - GAP) / 2), BOT = H - M - 40;
+  const FF = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Inter",system-ui,sans-serif';
+  const pages = [];
+  let ctx = null, col = 0, y = 0, top = 0;
+  const font = (w, s) => { ctx.font = `${w} ${s}px ${FF}`; };
+  const wrap = (text, maxW) => {
+    const out = []; let line = '';
+    text.split(/\s+/).forEach(w => { const tt = line ? line + ' ' + w : w; if (!line || ctx.measureText(tt).width <= maxW) line = tt; else { out.push(line); line = w; } });
+    if (line) out.push(line);
+    return out;
+  };
+  const page = () => {
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); pages.push(cv); col = 0;
+    if (pages.length === 1){
+      ctx.fillStyle = '#1d2025'; font(800, 40); ctx.fillText(t('pdfTitle'), M, M + 36);
+      ctx.fillStyle = '#4a4d4a'; font(500, 24); ctx.fillText(t('pdfSub', {name: S.set.name.trim() || t('student'), date: today(), x: f1(R.m)}), M, M + 78);
+      font(500, 21); ctx.fillText(t('pdfKey'), M, M + 112);
+      ctx.fillStyle = '#d9d6cf'; ctx.fillRect(M, M + 132, W - 2 * M, 2);
+      top = M + 172;
+    } else top = M + 20;
+    y = top;
+  };
+  const need = h => { if (y + h > BOT){ if (col === 0){ col = 1; y = top; } else page(); } };
+  const x0 = () => M + col * (CW + GAP);
+  page();
+  [[t('pdfMissed'), rows.filter(r => r.miss)], [t('pdfOther'), rows.filter(r => !r.miss)]].filter(gp => gp[1].length).forEach(([title, list]) => {
+    need(110);
+    ctx.fillStyle = '#1d2025'; font(800, 25); ctx.fillText(`${title} (${list.length})`, x0(), y + 26); y += 48;
+    list.forEach(r => {
+      const e = VOC[r.w], word = (r.miss ? '★ ' : '') + (e.d || e.w);
+      font(800, 27); const ww = ctx.measureText(word).width;
+      font(500, 20); const pw = ctx.measureText(e.pos).width;
+      font(600, 25); const kw = ctx.measureText(e.ko).width;
+      const one = ww + 12 + pw + 14 + kw <= CW;
+      font(400, 21); const dl = wrap(e.def, CW);
+      const h = 34 + (one ? 0 : 32) + dl.length * 28 + 14;
+      need(h);
+      const x = x0(); let yy = y + 28;
+      ctx.fillStyle = '#1d2025'; font(800, 27); ctx.fillText(word, x, yy);
+      ctx.fillStyle = '#6b6e69'; font(500, 20); ctx.fillText(e.pos, x + ww + 12, yy);
+      ctx.fillStyle = '#1d2025'; font(600, 25);
+      if (one) ctx.fillText(e.ko, x + ww + 12 + pw + 14, yy); else { yy += 32; ctx.fillText(e.ko, x, yy); }
+      ctx.fillStyle = '#4a4d4a'; font(400, 21);
+      dl.forEach(l => { yy += 28; ctx.fillText(l, x, yy); });
+      y += h;
+    });
+    y += 12;
+  });
+  const n = pages.length, imgs = [];
+  pages.forEach((cv, i) => { const c = cv.getContext('2d'); c.fillStyle = '#8a8d88'; c.font = `500 18px ${FF}`; c.textAlign = 'center'; c.fillText(t('pdfPage', {i: i + 1, n}), W / 2, H - M + 10); });
+  for (const cv of pages){
+    const b = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.9));
+    imgs.push(new Uint8Array(await b.arrayBuffer()));
+  }
+  return pdfBlob(imgs, W, H);
+}
+function pdfBlob(imgs, w, h){
+  const enc = new TextEncoder(), parts = [], off = [];
+  let len = 0;
+  const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (id, f) => { off[id] = len; add(id + ' 0 obj\n'); f(); add('\nendobj\n'); };
+  const n = imgs.length, PW = '595.28', PH = '841.89';
+  add('%PDF-1.4\n');
+  obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => add('<< /Type /Pages /Kids [' + imgs.map((_, i) => (3 + i * 3) + ' 0 R').join(' ') + '] /Count ' + n + ' >>'));
+  imgs.forEach((b, i) => {
+    const p = 3 + i * 3, cs = 'q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im' + i + ' Do Q';
+    obj(p, () => add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im' + i + ' ' + (p + 1) + ' 0 R >> >> /Contents ' + (p + 2) + ' 0 R >>'));
+    obj(p + 1, () => { add('<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + b.length + ' >>\nstream\n'); add(b); add('\nendstream'); });
+    obj(p + 2, () => add('<< /Length ' + cs.length + ' >>\nstream\n' + cs + '\nendstream'));
+  });
+  const size = 3 + n * 3, xref = len;
+  let xs = 'xref\n0 ' + size + '\n0000000000 65535 f \n';
+  for (let id = 1; id < size; id++) xs += String(off[id]).padStart(10, '0') + ' 00000 n \n';
+  add(xs + 'trailer\n<< /Size ' + size + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, {type: 'application/pdf'});
+}
+
+/* ---------- events ---------- */
+$$('.langseg button').forEach(b => b.addEventListener('click', () => { S.set.lang = b.dataset.lang; saveSet(); applyLang(); }));
+$('#form').addEventListener('change', e => {
+  const x = e.target;
+  if (x.type !== 'radio') return;
+  if (x.name === 'mode') S.set.mode = x.value;
+  else if (x.name === 'ko') S.set.ko = x.value === '1';
+  else S.set[x.name] = Number(x.value);
+  if (x.name === 'mode') $('#modeHint').textContent = t(S.set.mode === 'teach' ? 'hintTeach' : 'hintTest');
+  if (x.name === 'start') drawStairs();
+  saveSet();
+});
+$('#name').addEventListener('input', e => { S.set.name = e.target.value.slice(0, 30); saveSet(); histLine(); });
+$('#reset').addEventListener('click', () => {
+  if (Date.now() - rArm < 3000){ try { localStorage.removeItem(histKey()); } catch (e) {} histLine(); return; }
+  rArm = Date.now(); $('#reset').textContent = t('resetArm');
+  setTimeout(() => { if (rArm && Date.now() - rArm >= 2900){ rArm = 0; $('#reset').textContent = t('reset'); } }, 3000);
+});
+$('#form').addEventListener('submit', e => { e.preventDefault(); startTest(); });
+$('#opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b && !b.disabled) choose(Number(b.dataset.k)); });
+$('#go').addEventListener('click', () => { const c = S.run && S.run.cur; if (!c) return; if (c.done) next(); else check(false); });
+$('#quit').addEventListener('click', () => {
+  const b = $('#quit');
+  if (Date.now() - qArm < 3000){
+    qArm = 0; b.textContent = 'Finish early';
+    if (S.run && S.run.ans.length) finish(); else { stopTimer(); show('setup'); }
+    return;
+  }
+  qArm = Date.now(); b.textContent = 'Tap again to finish';
+  setTimeout(() => { if (qArm && Date.now() - qArm >= 2900) b.textContent = 'Finish early'; }, 3000);
+});
+$('#again').addEventListener('click', startTest);
+$('#change').addEventListener('click', () => { S.run = null; applySet(); show('setup'); });
+$('#copy').addEventListener('click', () => copyText(summary(), $('#copy'), 'copySum'));
+$('#vAll').addEventListener('click', () => setVFilter(false));
+$('#vMiss').addEventListener('click', () => setVFilter(true));
+$('#vSent').checked = window.innerWidth > 640;
+$('#vt').classList.toggle('nosent', !$('#vSent').checked);
+$('#vSent').addEventListener('change', e => { $('#vt').classList.toggle('nosent', !e.target.checked); });
+$('#vCopy').addEventListener('click', () => copyText(vocabText(), $('#vCopy'), 'vCopy'));
+$('#vPdf').addEventListener('click', async () => {
+  const b = $('#vPdf'), err = $('#vErr');
+  if (!DL || !R) return;
+  b.disabled = true; b.textContent = t('saving'); err.hidden = true;
+  try {
+    const blob = await vocabPdf(vocabRows());
+    await DL.save({filename: fileName(), data: blob});
+    b.textContent = t('saved');
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'declined') b.textContent = t('saveDeclined');
+    else if (code !== 'rate_limited'){
+      err.textContent = t('saveNo'); err.hidden = false;
+      if (['unavailable', 'host_unavailable', 'not_granted', 'capability_disabled', 'capability_removed', 'extension_not_enabled'].includes(code)) b.hidden = true;
+    }
+  }
+  b.disabled = false;
+  setTimeout(() => { b.textContent = t('vPdf'); }, 2500);
+});
+document.addEventListener('keydown', e => {
+  if (S.view !== 'test' || !S.run || !S.run.cur || e.altKey || e.ctrlKey || e.metaKey) return;
+  const c = S.run.cur, ae = document.activeElement;
+  if (e.key.length === 1){
+    const k = 'abcd'.indexOf(e.key.toLowerCase()), d = '1234'.indexOf(e.key), idx = k >= 0 ? k : d;
+    if (idx >= 0 && !c.done && idx < BY[c.id].o.length){ e.preventDefault(); choose(idx); }
+    return;
+  }
+  if (e.key !== 'Enter' || (ae && ae.tagName === 'BUTTON' && !ae.classList.contains('opt'))) return;
+  e.preventDefault();
+  if (c.done) next();
+  else if (c.sel != null) check(false);
+  else if (ae && ae.classList.contains('opt')) choose(Number(ae.dataset.k));
+});
+
+const roStairs = new ResizeObserver(() => drawStairs());
+roStairs.observe($('#stairsFig'));
+const roPath = new ResizeObserver(() => drawPath());
+roPath.observe($('#pathFig'));
+
+(async () => {
+  try { if (window.claude && typeof window.claude.use === 'function') DL = await window.claude.use('downloads'); } catch (e) { DL = null; }
+  if (!DL && !window.claude) DL = {save: async ({filename, data}) => {
+    const url = URL.createObjectURL(data), a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }};
+  $('#vPdf').hidden = !DL;
+})();
+
+window.claude?.hot?.snapshot?.(() => JSON.parse(JSON.stringify({view: S.view, set: S.set, run: S.run})));
+function restore(d){
+  if (!(d && d.run && Array.isArray(d.run.ans))) return;
+  S.run = d.run;
+  if (d.view === 'test' && S.run.cur && BY[S.run.cur.id]){
+    const c = S.run.cur;
+    if (c.done){
+      if (S.run.next && BY[S.run.next] && S.run.ans.length < S.set.len){ setCur(BY[S.run.next]); S.run.next = null; }
+      else { finish(); return; }
+    } else { c.sel = null; c.t0 = Date.now(); }
+    show('test'); renderQ(); return;
+  }
+  if (d.view === 'results' && S.run.ans.length){ finish(); return; }
+  S.run = null;
+}
+function boot(d){
+  loadSet();
+  if (d && d.set) Object.assign(S.set, d.set);
+  cleanSet(); applySet(); applyLang(); show('setup');
+  BANK.then(([q, v]) => {
+    ITEMS = q; BY = {}; ITEMS.forEach(it => { BY[it.id] = it; });
+    VOC = {}; v.forEach(e => { VOC[e.w] = e; });
+    buildFM();
+    bankState = 'ok'; setStartBtn();
+    restore(d);
+  }).catch(() => { bankState = 'err'; setStartBtn(); });
+}
+window.__srp = {
+  check: () => ITEMS.flatMap(it => Array.from(itemWords(it)).map(([w, role]) => { const e = role === 'key' ? exampleFor(w, it) : choiceEx(w); return {id: it.id, w, role, s: e.s, fromTest: !!e.fromTest}; })),
+  unmapped: () => ITEMS.flatMap(it => tokensOf(it).filter(([x, , exact]) => exact ? !VOC[x] : !FM[x]).map(([x]) => it.id + ':' + x)),
+  pdf: async () => { const b = await vocabPdf(R.vocab); return Array.from(new Uint8Array(await b.arrayBuffer())); }
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
