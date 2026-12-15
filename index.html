@@ -1061,6 +1061,14 @@ $('#vPdf').addEventListener('click', async () => {
 document.addEventListener('keydown', e => {
   if (S.view !== 'test' || !S.run || !S.run.cur || e.altKey || e.ctrlKey || e.metaKey) return;
   const c = S.run.cur, ae = document.activeElement;
+  if (e.key === ' ' || e.code === 'Space'){
+    // Space always runs the main action, even when a button elsewhere has focus
+    e.preventDefault();
+    if (e.repeat || (ae && ae.isContentEditable)) return;
+    if (c.done) next();
+    else if (c.sel != null) check(false);
+    return;
+  }
   if (e.key.length === 1){
     const k = 'abcd'.indexOf(e.key.toLowerCase()), d = '1234'.indexOf(e.key), idx = k >= 0 ? k : d;
     if (idx >= 0 && !c.done && idx < BY[c.id].o.length){ e.preventDefault(); choose(idx); }
@@ -1071,6 +1079,11 @@ document.addEventListener('keydown', e => {
   if (c.done) next();
   else if (c.sel != null) check(false);
   else if (ae && ae.classList.contains('opt')) choose(Number(ae.dataset.k));
+});
+
+// Stop a focused button from also firing on Space release
+document.addEventListener('keyup', e => {
+  if ((e.key === ' ' || e.code === 'Space') && S.view === 'test') e.preventDefault();
 });
 
 const roStairs = new ResizeObserver(() => drawStairs());
